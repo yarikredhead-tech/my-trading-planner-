@@ -6,426 +6,152 @@
 <meta name="theme-color" content="#0d121b">
 <title>My Trading Planner</title>
 <style>
-:root{
---bg:#0d121b;--panel:#151d29;--panel2:#1c2736;
---text:#edf3fb;--muted:#91a0b3;
---green:#32d399;--red:#ff7474;--blue:#6c9cff;
---border:#293548;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font:15px Arial,sans-serif}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-header{padding:20px;display:flex;justify-content:space-between;
-border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px}
-.brand{font-size:20px;font-weight:800}
-.brand span{color:var(--green)}
-main{max-width:1100px;margin:auto;padding:20px 15px 50px}
-h2{font-size:19px}
-.small{font-size:12px;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.card,.panel{background:var(--panel);border:1px solid var(--border);
-border-radius:13px;padding:15px}
-.value{font-size:25px;font-weight:bold;margin-top:8px}
-.green{color:var(--green)}
-.red{color:var(--red)}
-.progress{height:9px;background:var(--panel2);
-border-radius:20px;overflow:hidden;margin:12px 0}
-.progress div{height:100%;background:var(--green)}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:23px 0}
-.tabs button,.btn{background:var(--panel);color:var(--text);
-border:1px solid var(--border);padding:11px 14px;border-radius:8px}
-.tabs button.active,.primary{background:var(--green);
-color:#07160f;border-color:var(--green);font-weight:bold}
-.section{display:none}
-.section.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
-.day{background:var(--panel);color:var(--text);
-border:1px solid var(--border);border-radius:10px;
-padding:12px;text-align:left;min-width:0}
-.day.selected{border:2px solid var(--blue);padding:11px}
-.day.done{border-color:var(--green)}
-.day strong{display:block;font-size:19px;margin:9px 0}
-.panel{margin-top:15px}
-.row{display:flex;justify-content:space-between;
-align-items:center;gap:10px;flex-wrap:wrap}
+:root{--bg:#0d121b;--panel:#151d29;--panel2:#1c2736;--text:#edf3fb;--muted:#91a0b3;--green:#32d399;--red:#ff7474;--blue:#6c9cff;--border:#293548}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}header{padding:20px;display:flex;justify-content:space-between;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px}
+.brand{font-size:20px;font-weight:800}.brand span{color:var(--green)}main{max-width:1100px;margin:auto;padding:20px 15px 50px}
+h2{font-size:19px}.small{font-size:12px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card,.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:15px}
+.value{font-size:25px;font-weight:bold;margin-top:8px}.green{color:var(--green)}.red{color:var(--red)}
+.progress{height:9px;background:var(--panel2);border-radius:20px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:var(--green);width:0}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:23px 0}.tabs button,.btn{background:var(--panel);color:var(--text);border:1px solid var(--border);padding:11px 14px;border-radius:8px}
+.tabs button.active,.primary{background:var(--green);color:#07160f;border-color:var(--green);font-weight:bold}
+.section{display:none}.section.active{display:block}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.day{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:left;min-width:0}
+.day.selected{border:2px solid var(--blue);padding:11px}.day.done{border-color:var(--green)}
+.day strong{display:block;font-size:19px;margin:9px 0}.panel{margin-top:15px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}
-input,textarea{width:100%;background:var(--bg);
-color:var(--text);border:1px solid var(--border);
-border-radius:8px;padding:11px}
-textarea{min-height:65px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:10px 6px;
-border-bottom:1px solid var(--border)}
-th{font-size:12px;color:var(--muted)}
-td input{min-width:75px}
-.table-wrap{overflow-x:auto}
+input,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:11px}
+textarea{min-height:65px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--border)}
+th{font-size:12px;color:var(--muted)}td input{min-width:75px}.table-wrap{overflow-x:auto}
 .check{width:18px;height:18px;accent-color:var(--green)}
-.notice{background:#172a27;padding:12px;
-border:1px solid #285344;border-radius:9px;margin-top:15px;
-font-size:13px;color:#a7e8ce}
-footer{text-align:center;color:var(--muted);
-font-size:12px;margin-top:30px}
-@media(max-width:720px){
-.cards{grid-template-columns:repeat(2,1fr)}
-.grid{grid-template-columns:repeat(2,1fr)}
-.fields{grid-template-columns:1fr}
-.value{font-size:22px}
-}
+.notice{background:#172a27;padding:12px;border:1px solid #285344;border-radius:9px;margin-top:15px;font-size:13px;color:#a7e8ce}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:720px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:1fr}.value{font-size:22px}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="brand">MY TRADING <span>PLANNER</span></div>
-<div class="small">PERSONAL CAPITAL TRACKER</div>
-</header>
-
+<header><div class="brand">MY TRADING <span>PLANNER</span></div><div class="small">PERSONAL CAPITAL TRACKER</div></header>
 <main>
-
 <div class="cards">
-<div class="card">
-<div class="small">ТЕКУЩИЙ БАЛАНС</div>
-<div class="value" id="balance">$100.00</div>
+ <div class="card"><div class="small">ТЕКУЩИЙ БАЛАНС</div><div class="value" id="balance">$100.00</div></div>
+ <div class="card"><div class="small">ЦЕЛЕВОЙ БАЛАНС</div><div class="value green" id="goal">$200.00</div></div>
+ <div class="card"><div class="small">ВЫПОЛНЕНО ДНЕЙ</div><div class="value" id="completed">0/10</div></div>
+ <div class="card"><div class="small">ИЗМЕНЕНИЕ</div><div class="value" id="change">$0.00</div></div>
 </div>
-<div class="card">
-<div class="small">ЦЕЛЕВОЙ БАЛАНС</div>
-<div class="value green" id="goal">$200.00</div>
-</div>
-<div class="card">
-<div class="small">ВЫПОЛНЕНО ДНЕЙ</div>
-<div class="value" id="completed">0/10</div>
-</div>
-<div class="card">
-<div class="small">ИЗМЕНЕНИЕ</div>
-<div class="value" id="change">$0.00</div>
-</div>
-</div>
-
 <div class="panel">
-<div class="row">
-<strong>Прогресс к цели</strong>
-<strong id="percent">0%</strong>
+ <div class="row"><strong>Прогресс к цели</strong><strong id="percent">0%</strong></div>
+ <div class="progress"><div id="bar"></div></div>
+ <div class="row small"><span id="startLabel">Начало: $100</span><span id="goalLabel">Цель: $200</span></div>
 </div>
-<div class="progress"><div id="bar" style="width:0%"></div></div>
-<div class="row small">
-<span id="startLabel">Начало: $100</span>
-<span id="goalLabel">Цель: $200</span>
-</div>
-</div>
-
 <nav class="tabs">
-<button class="active" data-tab="calendar">Календарь</button>
-<button data-tab="planner">План по дням</button>
-<button data-tab="stats">Статистика</button>
-<button data-tab="settings">Настройки</button>
+ <button class="active" data-tab="calendar">Календарь</button><button data-tab="planner">План по дням</button><button data-tab="stats">Статистика</button><button data-tab="settings">Настройки</button>
 </nav>
-
 <section id="calendar" class="section active">
-<h2>Календарь</h2>
-<p class="small">Выбери день для редактирования</p>
-<div class="grid" id="calendarGrid"></div>
-
-<div class="panel">
-<div class="row">
-<h3 id="dayTitle">День 1</h3>
-<span id="dayStatus" class="small">Ожидает</span>
-</div>
-
-<div class="fields">
-<div>
-<label>Плановый баланс ($)</label>
-<input id="plannedInput" type="number" step=".01">
-</div>
-<div>
-<label>Фактический баланс ($)</label>
-<input id="actualInput" type="number" step=".01"
-placeholder="Например, 112.50">
-</div>
-</div>
-
-<label>Заметка о сделках</label>
-<textarea id="noteInput" placeholder="Результат дня..."></textarea>
-
-<div class="actions">
-<button class="btn primary" id="saveDay">Сохранить</button>
-<button class="btn" id="toggleDone">Отметить выполненным</button>
-<button class="btn" id="prevDay">← Назад</button>
-<button class="btn" id="nextDay">Вперёд →</button>
-</div>
-</div>
+ <h2>Календарь</h2><p class="small">Выбери день для редактирования</p><div class="grid" id="calendarGrid"></div>
+ <div class="panel">
+  <div class="row"><h3 id="dayTitle">День 1</h3><span id="dayStatus" class="small">Ожидает</span></div>
+  <div class="fields">
+   <div><label>Плановый баланс ($)</label><input id="plannedInput" type="number" step=".01"></div>
+   <div><label>Фактический баланс ($)</label><input id="actualInput" type="number" step=".01" placeholder="Например, 112.50"></div>
+  </div>
+  <label>Заметка о сделках</label><textarea id="noteInput" placeholder="Результат дня..."></textarea>
+  <div class="actions"><button class="btn primary" id="saveDay">Сохранить</button><button class="btn" id="toggleDone">Отметить выполненным</button><button class="btn" id="prevDay">← Назад</button><button class="btn" id="nextDay">Вперёд →</button></div>
+ </div>
 </section>
-
 <section id="planner" class="section">
-<h2>План по дням</h2>
-<p class="small">Меняй плановые и фактические суммы.</p>
-<div class="table-wrap">
-<table>
-<thead><tr>
-<th>День</th><th>План ($)</th><th>Факт ($)</th><th>Готово</th>
-</tr></thead>
-<tbody id="planRows"></tbody>
-</table>
-</div>
+ <h2>План по дням</h2><p class="small">Меняй плановые и фактические суммы.</p>
+ <div class="table-wrap"><table><thead><tr><th>День</th><th>План ($)</th><th>Факт ($)</th><th>Готово</th></tr></thead><tbody id="planRows"></tbody></table></div>
 </section>
-
 <section id="stats" class="section">
-<h2>Статистика</h2>
-<div class="cards">
-<div class="card"><div class="small">ПЛЮСОВЫЕ ДНИ</div>
-<div class="value green" id="wins">0</div></div>
-<div class="card"><div class="small">МИНУСОВЫЕ ДНИ</div>
-<div class="value red" id="losses">0</div></div>
-<div class="card"><div class="small">ВЫПОЛНЕНО</div>
-<div class="value" id="statDone">0</div></div>
-<div class="card"><div class="small">ДО ЦЕЛИ</div>
-<div class="value" id="remaining">$100</div></div>
-</div>
-<div class="panel">
-<h3>История результатов</h3>
-<div class="table-wrap">
-<table>
-<thead><tr><th>День</th><th>План</th>
-<th>Факт</th><th>Разница</th></tr></thead>
-<tbody id="history"></tbody>
-</table>
-</div>
-</div>
+ <h2>Статистика</h2>
+ <div class="cards">
+  <div class="card"><div class="small">ПЛЮСОВЫЕ ДНИ</div><div class="value green" id="wins">0</div></div>
+  <div class="card"><div class="small">МИНУСОВЫЕ ДНИ</div><div class="value red" id="losses">0</div></div>
+  <div class="card"><div class="small">ВЫПОЛНЕНО</div><div class="value" id="statDone">0</div></div>
+  <div class="card"><div class="small">ДО ЦЕЛИ</div><div class="value" id="remaining">$100</div></div>
+ </div>
+ <div class="panel"><h3>История результатов</h3><div class="table-wrap"><table><thead><tr><th>День</th><th>План</th><th>Факт</th><th>Разница</th></tr></thead><tbody id="history"></tbody></table></div></div>
 </section>
-
 <section id="settings" class="section">
-<h2>Настройки плана</h2>
-<div class="panel">
-<div class="fields">
-<div>
-<label>Начальный баланс ($)</label>
-<input id="startSetting" type="number" step=".01">
-</div>
-<div>
-<label>Целевой баланс ($)</label>
-<input id="goalSetting" type="number" step=".01">
-</div>
-<div>
-<label>Дата начала</label>
-<input id="dateSetting" type="date">
-</div>
-</div>
-<div class="actions">
-<button class="btn primary" id="saveSettings">Сохранить настройки</button>
-<button class="btn" id="reset">Сбросить план</button>
-</div>
-<div class="notice">
-Плановые суммы являются ориентирами, а не гарантией прибыли.
-</div>
-</div>
+ <h2>Настройки плана</h2><div class="panel">
+  <div class="fields">
+   <div><label>Начальный баланс ($)</label><input id="startSetting" type="number" step=".01"></div>
+   <div><label>Целевой баланс ($)</label><input id="goalSetting" type="number" step=".01"></div>
+   <div><label>Дата начала</label><input id="dateSetting" type="date"></div>
+   <div><label>Количество дней (от 1 до 365)</label><input id="daysSetting" type="number" min="1" max="365" step="1"></div>
+  </div>
+  <div class="actions"><button class="btn primary" id="saveSettings">Сохранить настройки</button><button class="btn" id="reset">Сбросить план</button></div>
+  <div class="notice">При увеличении срока существующие дни сохраняются, а новые плановые суммы рассчитываются до целевого баланса. При уменьшении срока лишние дни будут удалены. Плановые суммы — ориентиры, а не гарантия прибыли.</div>
+ </div>
 </section>
-
-<footer>
-My Trading Planner · Personal use
-</footer>
+<footer>My Trading Planner · Personal use</footer>
 </main>
-
 <script>
-const defaults={
-start:100,
-goal:200,
-plans:[108,105,117,114,128,125,143,150,168,200],
-actual:Array(10).fill(""),
-done:Array(10).fill(false),
-notes:Array(10).fill(""),
-startDate:new Date().toISOString().slice(0,10)
-};
-
+const defaultPlans=[108,105,117,114,128,125,143,150,168,200];
+const defaults={start:100,goal:200,plans:[...defaultPlans],actual:Array(10).fill(""),done:Array(10).fill(false),notes:Array(10).fill(""),startDate:new Date().toISOString().slice(0,10)};
 let state;
-try{
-state={...defaults,...JSON.parse(localStorage.getItem("mtp-data")||"{}")};
-}catch(e){state={...defaults};}
-
+try{const saved=JSON.parse(localStorage.getItem("mtp-data")||"{}");state={...defaults,...saved};}catch(e){state={...defaults};}
+if(!Array.isArray(state.plans))state.plans=[...defaultPlans];
+const count=Math.max(1,Math.min(365,Number(state.daysCount)||state.plans.length||10));
+state.daysCount=count;
+state.plans=fitArray(state.plans,count,i=>state.start+(state.goal-state.start)*(i+1)/count);
+state.actual=fitArray(state.actual,count,()=>"");
+state.done=fitArray(state.done,count,()=>false);
+state.notes=fitArray(state.notes,count,()=>"");
 let selected=0;
 const $=id=>document.getElementById(id);
-const money=n=>"$"+Number(n).toFixed(2);
-
-function save(){
-localStorage.setItem("mtp-data",JSON.stringify(state));
-render();
-}
-
-function previousBalance(i){
-if(i===0)return Number(state.start);
-for(let j=i-1;j>=0;j--){
-if(state.done[j]&&state.actual[j]!=="")
-return Number(state.actual[j]);
-}
-return Number(state.start);
-}
-
-function currentBalance(){
-for(let i=9;i>=0;i--){
-if(state.done[i]&&state.actual[i]!=="")
-return Number(state.actual[i]);
-}
-return Number(state.start);
-}
-
-function dateOf(i){
-const d=new Date(state.startDate+"T12:00:00");
-d.setDate(d.getDate()+i);
-return d.toLocaleDateString("ru-RU",{day:"2-digit",month:"short"});
-}
-
+const money=n=>"$"+Number(n||0).toFixed(2);
+function fitArray(arr,n,make){const out=Array.isArray(arr)?arr.slice(0,n):[];while(out.length<n)out.push(make(out.length));return out;}
+function save(){state.daysCount=state.plans.length;localStorage.setItem("mtp-data",JSON.stringify(state));render();}
+function previousBalance(i){if(i===0)return Number(state.start);for(let j=i-1;j>=0;j--)if(state.done[j]&&state.actual[j]!=="")return Number(state.actual[j]);return Number(state.start);}
+function currentBalance(){for(let i=state.plans.length-1;i>=0;i--)if(state.done[i]&&state.actual[i]!=="")return Number(state.actual[i]);return Number(state.start);}
+function dateOf(i){const d=new Date(state.startDate+"T12:00:00");d.setDate(d.getDate()+i);return d.toLocaleDateString("ru-RU",{day:"2-digit",month:"short"});}
 function render(){
-const current=currentBalance();
-const completed=state.done.filter(Boolean).length;
-const change=current-state.start;
-const progress=Math.max(0,Math.min(100,
-(current-state.start)/(state.goal-state.start)*100));
-
-$("balance").textContent=money(current);
-$("goal").textContent=money(state.goal);
-$("completed").textContent=completed+"/10";
-$("change").textContent=(change>=0?"+":"")+money(change);
-$("change").className="value "+(change>=0?"green":"red");
-$("percent").textContent=progress.toFixed(1)+"%";
-$("bar").style.width=progress+"%";
-$("startLabel").textContent="Начало: "+money(state.start);
-$("goalLabel").textContent="Цель: "+money(state.goal);
-
-$("calendarGrid").innerHTML=state.plans.map((p,i)=>{
-const diff=p-previousBalance(i);
-return `<button class="day ${selected===i?"selected":""} ${state.done[i]?"done":""}" data-day="${i}">
-<div class="row"><small>День ${i+1}</small>
-<span>${state.done[i]?"✓":"○"}</span></div>
-<strong class="${diff>=0?"green":"red"}">${diff>=0?"+":""}${money(diff)}</strong>
-<small>${dateOf(i)} · ${money(p)}</small>
-</button>`;
-}).join("");
-
-document.querySelectorAll("[data-day]").forEach(b=>{
-b.onclick=()=>selectDay(Number(b.dataset.day));
-});
-
-$("dayTitle").textContent="День "+(selected+1)+" · "+dateOf(selected);
-$("dayStatus").textContent=state.done[selected]?"✓ Выполнен":"Ожидает";
-$("plannedInput").value=state.plans[selected];
-$("actualInput").value=state.actual[selected];
-$("noteInput").value=state.notes[selected];
-$("toggleDone").textContent=state.done[selected]?"Снять отметку":"✓ Отметить выполненным";
-$("prevDay").disabled=selected===0;
-$("nextDay").disabled=selected===9;
-
-$("planRows").innerHTML=state.plans.map((p,i)=>`
-<tr>
-<td>День ${i+1}</td>
-<td><input data-plan="${i}" type="number" step=".01" value="${p}"></td>
-<td><input data-actual="${i}" type="number" step=".01" value="${state.actual[i]}"></td>
-<td><input class="check" data-done="${i}" type="checkbox" ${state.done[i]?"checked":""}></td>
-</tr>`).join("");
-
-document.querySelectorAll("[data-plan]").forEach(el=>{
-el.onchange=()=>{
-state.plans[Number(el.dataset.plan)]=Number(el.value);
-save();
-};
-});
-document.querySelectorAll("[data-actual]").forEach(el=>{
-el.onchange=()=>{
-state.actual[Number(el.dataset.actual)]=el.value;
-save();
-};
-});
-document.querySelectorAll("[data-done]").forEach(el=>{
-el.onchange=()=>{
-state.done[Number(el.dataset.done)]=el.checked;
-save();
-};
-});
-
-let wins=0,losses=0;
-$("history").innerHTML=state.plans.map((p,i)=>{
-const has=state.done[i]&&state.actual[i]!=="";
-const diff=has?Number(state.actual[i])-previousBalance(i):null;
-if(diff!==null){if(diff>0)wins++;if(diff<0)losses++;}
-return `<tr>
-<td>День ${i+1}</td>
-<td>${money(p)}</td>
-<td>${has?money(state.actual[i]):"—"}</td>
-<td class="${diff===null?"":diff>=0?"green":"red"}">${diff===null?"—":(diff>=0?"+":"")+money(diff)}</td>
-</tr>`;
-}).join("");
-
-$("wins").textContent=wins;
-$("losses").textContent=losses;
-$("statDone").textContent=completed;
-$("remaining").textContent=money(state.goal-current);
+ const n=state.plans.length,current=currentBalance(),completed=state.done.filter(Boolean).length,change=current-state.start;
+ const span=Number(state.goal)-Number(state.start);
+ const progress=span===0?(current>=state.goal?100:0):Math.max(0,Math.min(100,(current-state.start)/span*100));
+ $("balance").textContent=money(current);$("goal").textContent=money(state.goal);$("completed").textContent=completed+"/"+n;
+ $("change").textContent=(change>=0?"+":"")+money(change);$("change").className="value "+(change>=0?"green":"red");
+ $("percent").textContent=progress.toFixed(1)+"%";$("bar").style.width=progress+"%";
+ $("startLabel").textContent="Начало: "+money(state.start);$("goalLabel").textContent="Цель: "+money(state.goal);
+ $("calendarGrid").innerHTML=state.plans.map((p,i)=>{const diff=p-previousBalance(i);return `<button class="day ${selected===i?"selected":""} ${state.done[i]?"done":""}" data-day="${i}"><div class="row"><small>День ${i+1}</small><span>${state.done[i]?"✓":"○"}</span></div><strong class="${diff>=0?"green":"red"}">${diff>=0?"+":""}${money(diff)}</strong><small>${dateOf(i)} · ${money(p)}</small></button>`;}).join("");
+ document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>selectDay(Number(b.dataset.day)));
+ $("dayTitle").textContent="День "+(selected+1)+" · "+dateOf(selected);$("dayStatus").textContent=state.done[selected]?"✓ Выполнен":"Ожидает";
+ $("plannedInput").value=state.plans[selected];$("actualInput").value=state.actual[selected];$("noteInput").value=state.notes[selected];
+ $("toggleDone").textContent=state.done[selected]?"Снять отметку":"✓ Отметить выполненным";
+ $("prevDay").disabled=selected===0;$("nextDay").disabled=selected===n-1;
+ $("planRows").innerHTML=state.plans.map((p,i)=>`<tr><td>День ${i+1}</td><td><input data-plan="${i}" type="number" step=".01" value="${p}"></td><td><input data-actual="${i}" type="number" step=".01" value="${state.actual[i]}"></td><td><input class="check" data-done="${i}" type="checkbox" ${state.done[i]?"checked":""}></td></tr>`).join("");
+ document.querySelectorAll("[data-plan]").forEach(el=>el.onchange=()=>{state.plans[Number(el.dataset.plan)]=Number(el.value);save();});
+ document.querySelectorAll("[data-actual]").forEach(el=>el.onchange=()=>{state.actual[Number(el.dataset.actual)]=el.value;save();});
+ document.querySelectorAll("[data-done]").forEach(el=>el.onchange=()=>{state.done[Number(el.dataset.done)]=el.checked;save();});
+ let wins=0,losses=0;
+ $("history").innerHTML=state.plans.map((p,i)=>{const has=state.done[i]&&state.actual[i]!=="";const diff=has?Number(state.actual[i])-previousBalance(i):null;if(diff!==null){if(diff>0)wins++;if(diff<0)losses++;}
+ return `<tr><td>День ${i+1}</td><td>${money(p)}</td><td>${has?money(state.actual[i]):"—"}</td><td class="${diff===null?"":diff>=0?"green":"red"}">${diff===null?"—":(diff>=0?"+":"")+money(diff)}</td></tr>`;}).join("");
+ $("wins").textContent=wins;$("losses").textContent=losses;$("statDone").textContent=completed;$("remaining").textContent=money(state.goal-current);
 }
-
-function selectDay(i){
-selected=i;
-render();
-}
-
-$("saveDay").onclick=()=>{
-const p=Number($("plannedInput").value);
-if(!Number.isFinite(p)){alert("Проверь плановую сумму");return;}
-state.plans[selected]=p;
-state.actual[selected]=$("actualInput").value;
-state.notes[selected]=$("noteInput").value;
-save();
-};
-
-$("toggleDone").onclick=()=>{
-state.done[selected]=!state.done[selected];
-save();
-};
-
-$("prevDay").onclick=()=>selectDay(Math.max(0,selected-1));
-$("nextDay").onclick=()=>selectDay(Math.min(9,selected+1));
-
-document.querySelectorAll("[data-tab]").forEach(btn=>{
-btn.onclick=()=>{
-document.querySelectorAll("[data-tab]").forEach(b=>b.classList.remove("active"));
-document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-btn.classList.add("active");
-$(btn.dataset.tab).classList.add("active");
-
-if(btn.dataset.tab==="settings"){
-$("startSetting").value=state.start;
-$("goalSetting").value=state.goal;
-$("dateSetting").value=state.startDate;
-}
-};
-});
-
+function selectDay(i){selected=i;render();}
+$("saveDay").onclick=()=>{const p=Number($("plannedInput").value);if(!Number.isFinite(p)){alert("Проверь плановую сумму");return;}state.plans[selected]=p;state.actual[selected]=$("actualInput").value;state.notes[selected]=$("noteInput").value;save();};
+$("toggleDone").onclick=()=>{state.done[selected]=!state.done[selected];save();};
+$("prevDay").onclick=()=>selectDay(Math.max(0,selected-1));$("nextDay").onclick=()=>selectDay(Math.min(state.plans.length-1,selected+1));
+document.querySelectorAll("[data-tab]").forEach(btn=>btn.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(b=>b.classList.remove("active"));document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));btn.classList.add("active");$(btn.dataset.tab).classList.add("active");if(btn.dataset.tab==="settings"){$("startSetting").value=state.start;$("goalSetting").value=state.goal;$("dateSetting").value=state.startDate;$("daysSetting").value=state.plans.length;}});
 $("saveSettings").onclick=()=>{
-const start=Number($("startSetting").value);
-const goal=Number($("goalSetting").value);
-if(!(start>0&&goal>0&&start!==goal)){
-alert("Введите положительные разные суммы");
-return;
-}
-state.start=start;
-state.goal=goal;
-state.startDate=$("dateSetting").value||state.startDate;
-save();
-alert("Настройки сохранены");
+ const start=Number($("startSetting").value),goal=Number($("goalSetting").value),days=Number($("daysSetting").value),date=$("dateSetting").value||state.startDate;
+ if(!(start>0&&goal>0&&start!==goal)){alert("Введите положительные разные суммы");return;}
+ if(!Number.isInteger(days)||days<1||days>365){alert("Количество дней должно быть целым числом от 1 до 365");return;}
+ const oldN=state.plans.length;
+ if(days<oldN&&!confirm("При сокращении срока дни с "+(days+1)+" по "+oldN+" будут удалены. Продолжить?"))return;
+ const oldPlans=[...state.plans];state.start=start;state.goal=goal;state.startDate=date;
+ if(days>oldN){const last=oldPlans[oldN-1]??start;for(let i=oldN;i<days;i++){const remaining=days-oldN;state.plans.push(last+(goal-last)*(i-oldN+1)/remaining);}}
+ else{state.plans=state.plans.slice(0,days);state.actual=state.actual.slice(0,days);state.done=state.done.slice(0,days);state.notes=state.notes.slice(0,days);}
+ if(days>oldN){state.actual=fitArray(state.actual,days,()=>"");state.done=fitArray(state.done,days,()=>false);state.notes=fitArray(state.notes,days,()=>"");}
+ selected=Math.min(selected,days-1);save();alert("Настройки сохранены. Теперь в плане "+days+" дней.");
 };
-
-$("reset").onclick=()=>{
-if(!confirm("Сбросить все данные?"))return;
-state={
-...defaults,
-plans:[...defaults.plans],
-actual:Array(10).fill(""),
-done:Array(10).fill(false),
-notes:Array(10).fill("")
-};
-selected=0;
-save();
-};
-
+$("reset").onclick=()=>{if(!confirm("Сбросить все данные и вернуть стандартный план на 10 дней?"))return;state={...defaults,plans:[...defaultPlans],actual:Array(10).fill(""),done:Array(10).fill(false),notes:Array(10).fill(""),daysCount:10};selected=0;save();};
 render();
 </script>
 </body>
